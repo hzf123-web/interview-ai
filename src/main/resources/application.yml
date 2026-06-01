@@ -1,0 +1,60 @@
+spring:
+  application:
+    name: interview-ai
+  # 暂时关闭 Security（后面配置 JWT 时再启用）
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration
+  # MySQL（Codespaces 上 Docker 容器）
+  datasource:
+    url: jdbc:mysql://localhost:3306/interview_ai?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&createDatabaseIfNotExist=true
+    username: root
+    password: root123
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  # Redis
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+# MyBatis-Plus
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+
+# JWT 配置
+jwt:
+  secret: interview-ai-secret-key-min-length-256-bits-12345678901234567890
+  access-expiration: 7200000
+  refresh-expiration: 604800000
+
+# DeepSeek API（通过 Spring AI OpenAI 兼容接口）
+spring.ai.openai:
+  api-key: ${DEEPSEEK_API_KEY:your-api-key-here}
+  base-url: https://api.deepseek.com
+  chat:
+    options:
+      model: deepseek-chat
+  embedding:
+    options:
+      model: deepseek-embedder  # 如果有的话，否则用 text-embedding-3-small
+
+# PostgreSQL + PgVector
+pgvector:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/interview_vectors
+    username: postgres
+    password: postgres123
+
+# Knife4j
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+knife4j:
+  enable: true
+
+server:
+  port: 8080
